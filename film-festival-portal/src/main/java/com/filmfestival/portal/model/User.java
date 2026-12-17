@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.filmfestival.portal.enums.Role;
-
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -36,6 +36,7 @@ public class User {
     @Column(nullable = false)
     private Role role;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "filmmaker")
     private List<Entry> entries = new ArrayList<>();
     

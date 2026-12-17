@@ -2,18 +2,18 @@ package com.filmfestival.portal.service.impl;
 
 import java.util.List;
 
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import com.filmfestival.portal.model.Festival;
+import com.filmfestival.portal.repository.FestivalRepository;
 import com.filmfestival.portal.service.FestivalService;
 
 @Service
 public class FestivalServiceImpl implements FestivalService {
 
-    private final JpaRepository<Festival, Long> festivalRepository;
+    private final FestivalRepository festivalRepository;
 
-    public FestivalServiceImpl(JpaRepository<Festival, Long> festivalRepository) {
+    public FestivalServiceImpl(FestivalRepository festivalRepository) {
         this.festivalRepository = festivalRepository;
     }
 

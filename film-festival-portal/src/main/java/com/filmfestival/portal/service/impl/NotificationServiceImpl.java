@@ -1,3 +1,4 @@
+
 package com.filmfestival.portal.service.impl;
 
 import java.util.List;
@@ -18,7 +19,18 @@ public class NotificationServiceImpl implements NotificationService {
     }
 
     @Override
-    public List<Notification> getNotificationsByUser(Long userId) {
-        return notificationRepository.findByRecipientIdOrderByCreatedAtDesc(userId);
+    public Notification createNotification(Notification notification) {
+        return notificationRepository.save(notification);
+    }
+
+    @Override
+    public List<Notification> getAllNotifications() {
+        return notificationRepository.findAll();
+    }
+
+    @Override
+    public Notification getNotificationById(Long id) {
+        return notificationRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Notification not found"));
     }
 }

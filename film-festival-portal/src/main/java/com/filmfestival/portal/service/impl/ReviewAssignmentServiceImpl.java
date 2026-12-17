@@ -18,12 +18,18 @@ public class ReviewAssignmentServiceImpl implements ReviewAssignmentService {
     }
 
     @Override
-    public ReviewAssignment assignReviewer(ReviewAssignment assignment) {
+    public ReviewAssignment createAssignment(ReviewAssignment assignment) {
         return assignmentRepository.save(assignment);
     }
 
     @Override
     public List<ReviewAssignment> getAllAssignments() {
         return assignmentRepository.findAll();
+    }
+
+    @Override
+    public ReviewAssignment getAssignmentById(Long id) {
+        return assignmentRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Review assignment not found"));
     }
 }
