@@ -1,11 +1,12 @@
 package com.filmfestival.portal.service.impl;
+import java.util.List;
 
+import org.springframework.stereotype.Service;
+
+import com.filmfestival.portal.exception.ResourceNotFoundException;
 import com.filmfestival.portal.model.Entry;
 import com.filmfestival.portal.repository.EntryRepository;
 import com.filmfestival.portal.service.EntryService;
-import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class EntryServiceImpl implements EntryService {
@@ -29,6 +30,6 @@ public class EntryServiceImpl implements EntryService {
     @Override
     public Entry getEntryById(Long id) {
         return entryRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Entry not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Entry not found"));
     }
 }

@@ -3,7 +3,7 @@ package com.filmfestival.portal.service.impl;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
-
+import com.filmfestival.portal.exception.ResourceNotFoundException;
 import com.filmfestival.portal.model.Festival;
 import com.filmfestival.portal.repository.FestivalRepository;
 import com.filmfestival.portal.service.FestivalService;
@@ -30,6 +30,6 @@ public class FestivalServiceImpl implements FestivalService {
     @Override
     public Festival getFestivalById(Long id) {
         return festivalRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Festival not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Festival not found"));
     }
 }

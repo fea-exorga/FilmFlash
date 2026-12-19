@@ -3,7 +3,7 @@ package com.filmfestival.portal.service.impl;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
-
+import com.filmfestival.portal.exception.ResourceNotFoundException;
 import com.filmfestival.portal.model.ReviewAssignment;
 import com.filmfestival.portal.repository.ReviewAssignmentRepository;
 import com.filmfestival.portal.service.ReviewAssignmentService;
@@ -30,6 +30,6 @@ public class ReviewAssignmentServiceImpl implements ReviewAssignmentService {
     @Override
     public ReviewAssignment getAssignmentById(Long id) {
         return assignmentRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Review assignment not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Review assignment not found"));
     }
 }
